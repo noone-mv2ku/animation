@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom precision range slider */
+input[type='range'].spectrum-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].spectrum-slider:focus {
+  outline: none;
+}
+
+input[type='range'].spectrum-slider::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 9999px;
+}
+
+input[type='range'].spectrum-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--thumb-accent, #1e293b);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.25);
+  margin-top: -7px;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease;
+}
+
+input[type='range'].spectrum-slider:hover::-webkit-slider-thumb,
+input[type='range'].spectrum-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+input[type='range'].spectrum-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.6), 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+input[type='range'].spectrum-slider::-moz-range-track {
+  height: 12px;
+  border-radius: 9999px;
+}
+
+input[type='range'].spectrum-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid var(--thumb-accent, #1e293b);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce-safe {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
